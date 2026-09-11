@@ -25,12 +25,13 @@ export function useT(locale) {
 }
 
 // Prefix a root-relative path with the locale (default locale stays at root).
+// Always trailing-slashed to match trailingSlash: 'always' — these feed both
+// hrefs and canonical/hreflang, and the slashless form gets 301'd by nginx.
 export function localePath(locale, path = '') {
-  const clean = path.replace(/^\/+/, '');
+  const clean = path.replace(/^\/+/, '').replace(/\/+$/, '');
   const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
   const tail = clean ? `/${clean}` : '';
-  const url = `${prefix}${tail}`;
-  return url === '' ? '/' : url;
+  return `${prefix}${tail}/`;
 }
 
 // getStaticPaths helper: one route per locale.

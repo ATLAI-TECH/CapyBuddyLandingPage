@@ -14,8 +14,10 @@ const {
 } = Astro.props;
 
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://capybuddy.atlai.co.uk';
-const canonicalPath = basePath == null ? Astro.url.pathname : localePath(lang, basePath);
-const canonical = site + (canonicalPath === '/' ? '' : canonicalPath);
+const rawPath = basePath == null ? Astro.url.pathname : localePath(lang, basePath);
+// Normalise to a single trailing slash so canonical never points at a redirect.
+const canonicalPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonical = site + canonicalPath;
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -33,14 +35,14 @@ const canonical = site + (canonicalPath === '/' ? '' : canonicalPath);
     <link
       rel="alternate"
       hreflang={code}
-      href={site + (localePath(code, basePath) === '/' ? '' : localePath(code, basePath))}
+      href={site + localePath(code, basePath)}
     />
   ))}
   {basePath != null && (
     <link
       rel="alternate"
       hreflang="x-default"
-      href={site + (localePath(DEFAULT_LOCALE, basePath) === '/' ? '' : localePath(DEFAULT_LOCALE, basePath))}
+      href={site + localePath(DEFAULT_LOCALE, basePath)}
     />
   )}
 

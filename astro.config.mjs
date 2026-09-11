@@ -7,7 +7,9 @@ import sitemap from '@astrojs/sitemap';
 // every other locale is served under its own prefix (/zh/, /fr/, ...).
 export default defineConfig({
   site: 'https://capybuddy.atlai.co.uk',
-  trailingSlash: 'ignore',
+  // 'always' so canonical/hreflang emit /zh/ rather than /zh — nginx 301s the
+  // slashless form, and a canonical pointing at a redirect is sloppy for SEO.
+  trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'fr', 'de', 'zh', 'es', 'ru'],
