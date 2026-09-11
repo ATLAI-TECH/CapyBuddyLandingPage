@@ -1,0 +1,204 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { useT, localePath } from '../../i18n/index.js';
+
+const { locale = 'en' } = Astro.props;
+const t = useT(locale);
+
+// Strings the client script swaps in per tab (bug / feature / question).
+const kinds = ['bug', 'feature', 'question'];
+const SP = {
+  title_hint: {}, title_ph: {}, desc_label: {}, desc_hint: {}, desc_ph: {}, submit: {},
+  submitting: t('sp.form.submitting'),
+  success: t('sp.form.success'),
+  error_required: t('sp.form.error_required'),
+  error_network: t('sp.form.error_network'),
+  error_generic: t('sp.form.error_generic'),
+};
+for (const k of kinds) {
+  SP.title_hint[k] = t(`sp.form.title_hint.${k}`);
+  SP.title_ph[k] = t(`sp.form.title_ph.${k}`);
+  SP.desc_label[k] = t(`sp.form.desc_label.${k}`);
+  SP.desc_hint[k] = t(`sp.form.desc_hint.${k}`);
+  SP.desc_ph[k] = t(`sp.form.desc_ph.${k}`);
+  SP.submit[k] = t(`sp.form.submit.${k}`);
+}
+const WORKER_URL = 'https://macbuddy-issues.haopeng-yu.workers.dev';
+---
+<Base
+  lang={locale}
+  basePath="support"
+  title={t('sp.doc.title')}
+  description="Report a bug, suggest a feature, or ask a question about CapyBuddy."
+>
+  <Header lang={locale} variant="sub" basePath="support" />
+
+  <main class="support-page">
+    <a href={localePath(locale)} class="back-link">{t('sp.back')}</a>
+
+    <div class="section-head">
+      <h1 set:html={t('sp.heading')}></h1>
+      <p>{t('sp.sub')}</p>
+    </div>
+
+    <div class="kind-tabs">
+      <button class="kind-tab active" data-kind="bug">
+        <span class="tab-icon" aria-hidden="true">🐛</span>
+        <span>{t('sp.tab.bug')}</span>
+      </button>
+      <button class="kind-tab" data-kind="feature">
+        <span class="tab-icon" aria-hidden="true">✨</span>
+        <span>{t('sp.tab.feature')}</span>
+      </button>
+      <button class="kind-tab" data-kind="question">
+        <span class="tab-icon" aria-hidden="true">💬</span>
+        <span>{t('sp.tab.question')}</span>
+      </button>
+    </div>
+
+    <form id="issue-form" class="form-card">
+      <div class="form-group">
+        <label for="title">{t('sp.form.title_label')}</label>
+        <span class="hint" id="title-hint">{SP.title_hint.bug}</span>
+        <input type="text" id="title" name="title" required maxlength="200" placeholder={SP.title_ph.bug} />
+      </div>
+
+      <div class="form-group">
+        <label for="description" id="desc-label">{SP.desc_label.bug}</label>
+        <span class="hint" id="desc-hint">{SP.desc_hint.bug}</span>
+        <textarea id="description" name="description" required maxlength="5000" placeholder={SP.desc_ph.bug}></textarea>
+      </div>
+
+      <div class="form-group conditional" id="steps-group">
+        <label for="steps">{t('sp.form.steps_label')}</label>
+        <span class="hint">{t('sp.form.steps_hint')}</span>
+        <textarea id="steps" name="steps" maxlength="2000" rows="4" placeholder={t('sp.form.steps_ph')}></textarea>
+      </div>
+
+      <div class="form-group conditional" id="env-group">
+        <label for="environment">{t('sp.form.env_label')}</label>
+        <span class="hint">{t('sp.form.env_hint')}</span>
+        <input type="text" id="environment" name="environment" maxlength="200" placeholder={t('sp.form.env_ph')} />
+      </div>
+
+      <div class="form-group">
+        <label for="contact">{t('sp.form.contact_label')}</label>
+        <span class="hint">{t('sp.form.contact_hint')}</span>
+        <input type="email" id="contact" name="contact" maxlength="200" placeholder={t('sp.form.contact_ph')} />
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-submit" id="submit-btn">{SP.submit.bug}</button>
+        <span class="status-msg" id="status-msg"></span>
+      </div>
+    </form>
+  </main>
+
+  <Footer lang={locale} variant="sub" />
+</Base>
+
+<script define:vars={{ SP, WORKER_URL }}>
+  function initSupportForm() {
+    let currentKind = 'bug';
+    const form = document.getElementById('issue-form');
+    if (!form) return;
+    const submitBtn = document.getElementById('submit-btn');
+    const statusMsg = document.getElementById('status-msg');
+    const titleHint = document.getElementById('title-hint');
+    const descLabel = document.getElementById('desc-label');
+    const descHint = document.getElementById('desc-hint');
+    const stepsGroup = document.getElementById('steps-group');
+    const envGroup = document.getElementById('env-group');
+    const titleInput = document.getElementById('title');
+    const descInput = document.getElementById('description');
+
+    const KIND_CONFIG = {
+      bug:      { showSteps: true,  showEnv: true  },
+      feature:  { showSteps: false, showEnv: false },
+      question: { showSteps: false, showEnv: true  },
+    };
+
+    function applyKind(kind) {
+      currentKind = kind;
+      const cfg = KIND_CONFIG[kind];
+      document.querySelectorAll('.kind-tab').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.kind === kind);
+      });
+      titleHint.textContent = SP.title_hint[kind];
+      titleInput.placeholder = SP.title_ph[kind];
+      descLabel.textContent = SP.desc_label[kind];
+      descHint.textContent = SP.desc_hint[kind];
+      descInput.placeholder = SP.desc_ph[kind];
+      stepsGroup.classList.toggle('visible', cfg.showSteps);
+      envGroup.classList.toggle('visible', cfg.showEnv);
+      submitBtn.textContent = SP.submit[kind];
+      statusMsg.textContent = '';
+      statusMsg.className = 'status-msg';
+    }
+
+    document.querySelectorAll('.kind-tab').forEach((tab) => {
+      tab.addEventListener('click', () => applyKind(tab.dataset.kind));
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      const description = descInput.value.trim();
+      const steps = document.getElementById('steps').value.trim();
+      const environment = document.getElementById('environment').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+
+      if (!title || !description) {
+        statusMsg.textContent = SP.error_required;
+        statusMsg.className = 'status-msg error';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = SP.submitting;
+      statusMsg.textContent = '';
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            kind: currentKind,
+            title,
+            description,
+            steps: steps || undefined,
+            environment: environment || undefined,
+            contact: contact || undefined,
+          }),
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          statusMsg.textContent = SP.success;
+          statusMsg.className = 'status-msg success';
+          form.reset();
+          applyKind(currentKind);
+        } else {
+          statusMsg.textContent = data.error || SP.error_generic;
+          statusMsg.className = 'status-msg error';
+        }
+      } catch (err) {
+        statusMsg.textContent = SP.error_network;
+        statusMsg.className = 'status-msg error';
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = SP.submit[currentKind];
+    });
+
+    const urlKind = new URLSearchParams(window.location.search).get('kind');
+    applyKind(KIND_CONFIG[urlKind] ? urlKind : 'bug');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSupportForm);
+  } else {
+    initSupportForm();
+  }
+</script>

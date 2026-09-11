@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { LOCALES, DEFAULT_LOCALE, localePath } from '../i18n/index.js';
+
+const {
+  lang = 'en',
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  // Root-relative path shared across locales (e.g. '' for home, 'support').
+  // When null the page is single-locale (legal pages) and emits no hreflang.
+  basePath = null,
+} = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://capybuddy.atlai.co.uk';
+const canonicalPath = basePath == null ? Astro.url.pathname : localePath(lang, basePath);
+const canonical = site + (canonicalPath === '/' ? '' : canonicalPath);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f7f3ec" />
+  <link rel="icon" type="image/png" href="/img/macbuddy_icon.png" />
+  <link rel="apple-touch-icon" href="/img/macbuddy_icon.png" />
+  <link rel="canonical" href={canonical} />
+
+  {basePath != null && LOCALES.map((code) => (
+    <link
+      rel="alternate"
+      hreflang={code}
+      href={site + (localePath(code, basePath) === '/' ? '' : localePath(code, basePath))}
+    />
+  ))}
+  {basePath != null && (
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={site + (localePath(DEFAULT_LOCALE, basePath) === '/' ? '' : localePath(DEFAULT_LOCALE, basePath))}
+    />
+  )}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <meta property="og:title" content={ogTitle ?? title} />
+  <meta property="og:description" content={ogDescription ?? description} />
+  <meta property="og:image" content={site + '/img/macbuddy_icon.png'} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+</head>
+<body>
+  <slot />
+</body>
+</html>

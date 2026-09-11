@@ -1,0 +1,61 @@
+---
+import { useT, localePath } from '../i18n/index.js';
+import LangSwitcher from './LangSwitcher.astro';
+
+// variant: 'home' (in-page anchors) | 'sub' (support/legal pages)
+// basePath: shared path for the language switcher (default '' = home)
+const { lang, variant = 'home', basePath = '' } = Astro.props;
+const t = useT(lang);
+const home = localePath(lang);
+const GITHUB = 'https://github.com/ATLAI-TECH/CapyBuddy-releases';
+---
+<header class="site-header">
+  <a href={home} class="logo">
+    <img src="/img/menubar_logo.png" alt="" class="logo-mark" />
+    <span class="logo-word">CapyBuddy</span>
+  </a>
+  <nav class="site-nav">
+    {variant === 'home' ? (
+      <>
+        <a href="#screenshots">{t('nav.screenshots')}</a>
+        <a href="#features">{t('nav.features')}</a>
+        <a href="#pricing">{t('nav.pricing')}</a>
+        <a href="#support">{t('nav.support')}</a>
+      </>
+    ) : (
+      <>
+        <a href={home}>{t('nav.home')}</a>
+        <a href={home + '#features'}>{t('nav.features')}</a>
+      </>
+    )}
+    <a href={GITHUB} target="_blank" rel="noopener">{t('nav.github')}</a>
+    <LangSwitcher lang={lang} basePath={basePath} />
+  </nav>
+</header>
+
+<script>
+  // Language dropdown open/close. The options are real links, so this is
+  // purely presentational (progressive enhancement).
+  const root = document.getElementById('lang-switcher');
+  if (root) {
+    const btn = root.querySelector('.lang-btn');
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = root.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      if (root.classList.contains('open')) {
+        root.classList.remove('open');
+        btn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && root.classList.contains('open')) {
+        root.classList.remove('open');
+        btn?.setAttribute('aria-expanded', 'false');
+        (btn as HTMLElement | null)?.focus();
+      }
+    });
+  }
+</script>

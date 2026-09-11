@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base
+  lang="en"
+  title="Privacy Policy — CapyBuddy"
+  description="CapyBuddy privacy policy. We do not collect, store, or transmit any personal data."
+>
+  <Header lang="en" variant="sub" basePath="" />
+
+  <main class="legal-page">
+    <a href="/" class="back-link">← Back to CapyBuddy</a>
+
+    <div class="section-head">
+      <h1>Privacy Policy</h1>
+      <p>Last updated: May 11, 2026</p>
+    </div>
+
+    <div class="legal-card">
+      <h2>Overview</h2>
+      <p>CapyBuddy does not collect, store, or transmit any personal data. The app operates entirely on your device. Screenshots, clipboard history, and other feature data stay local and are never uploaded.</p>
+
+      <h2>Data We Do Not Collect</h2>
+      <p>CapyBuddy does not collect analytics, usage data, crash reports, device identifiers, or any other personal information. There are no accounts, no sign-ups, and no tracking of any kind.</p>
+
+      <h2>In-App Purchases</h2>
+      <p>In-app purchases (tip jar) are processed entirely by Apple through StoreKit. We receive only a purchase confirmation — no payment details, billing address, or financial information. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a> for how they handle payments.</p>
+
+      <h2>Third-Party Services</h2>
+      <p>CapyBuddy does not integrate with any third-party analytics, advertising, or data-collection services.</p>
+
+      <h2>Translation Feature</h2>
+      <p>The screenshot translation feature uses Apple's built-in translation framework. Text processing happens on-device or through Apple's services, subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. CapyBuddy does not send translation data to any other third party.</p>
+
+      <h2>Children's Privacy</h2>
+      <p>CapyBuddy does not collect any data from anyone, including children under the age of 13.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>If we update this policy, the changes will be posted on this page with a revised "Last updated" date.</p>
+
+      <h2>Contact</h2>
+      <p>If you have questions about this privacy policy, contact us at <a href="mailto:dev@atlai.co.uk">dev@atlai.co.uk</a>.</p>
+    </div>
+  </main>
+
+  <Footer lang="en" variant="sub" />
+</Base>

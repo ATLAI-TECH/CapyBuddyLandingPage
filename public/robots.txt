@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://capybuddy.atlai.co.uk/sitemap-index.xml

@@ -1,0 +1,556 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { useT } from '../../i18n/index.js';
+
+const { locale = 'en' } = Astro.props;
+const t = useT(locale);
+const GITHUB = 'https://github.com/ATLAI-TECH/CapyBuddy-releases';
+const DMG = 'https://github.com/ATLAI-TECH/CapyBuddy-releases/releases/latest/download/CapyBuddy.dmg';
+const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb-9415-cd175bcdc141';
+---
+<Base
+  lang={locale}
+  basePath=""
+  title={t('doc.title')}
+  description="CapyBuddy is a friendly menu-bar app for macOS. Screenshot with OCR & translate, screen recording, clipboard history, and a whole free Toolbox — converters, PDF tools, QR codes and more. Pro adds a KeePass password vault, 2FA codes, and Space shortcuts."
+  ogTitle="CapyBuddy — Your friendly Mac companion"
+  ogDescription="Screenshot, screen recording & a whole free toolbox in your menu bar — with an optional one-time Pro unlock."
+>
+  <Header lang={locale} variant="home" basePath="" />
+
+  <main id="top">
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">{t('hero.eyebrow')}</span>
+          <h1 set:html={t('hero.title')}></h1>
+          <p class="lede">{t('hero.lede')}</p>
+          <div class="cta-row">
+            <a href="#download" class="btn btn-primary">
+              <span>{t('hero.btn_download')}</span>
+              <small>{t('hero.btn_download_sub')}</small>
+            </a>
+          </div>
+          <p class="hero-meta">{t('hero.meta')}</p>
+        </div>
+
+        <div class="hero-art">
+          <div class="ob-card" id="ob-card" data-scene="0" aria-hidden="true">
+            <div class="ob-stage">
+              <!-- Scene · Welcome -->
+              <div class="ob-scene is-active" data-accent="blue">
+                <div class="ob-art ob-art-welcome">
+                  <img src="/img/macbuddy_icon.png" alt="" class="ob-appicon" />
+                </div>
+                <h3 class="ob-title">{t('ob.welcome.title')}</h3>
+                <p class="ob-sub">{t('ob.welcome.sub')}</p>
+              </div>
+
+              <!-- Scene · Screenshot -->
+              <div class="ob-scene" data-accent="orange">
+                <div class="ob-art ob-art-shot">
+                  <svg class="ob-ants" viewBox="0 0 210 124" aria-hidden="true">
+                    <rect x="3" y="3" width="204" height="118" rx="14" />
+                  </svg>
+                  <svg class="ob-view" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </div>
+                <h3 class="ob-title">{t('ob.shot.title')}</h3>
+                <p class="ob-sub">{t('ob.shot.sub')}</p>
+              </div>
+
+              <!-- Scene · Screen Recording -->
+              <div class="ob-scene" data-accent="red">
+                <div class="ob-art ob-art-rec">
+                  <span class="ob-pulse"></span>
+                  <span class="ob-pulse ob-pulse-2"></span>
+                  <span class="ob-rec-dot"></span>
+                </div>
+                <h3 class="ob-title">{t('ob.rec.title')}</h3>
+                <p class="ob-sub">{t('ob.rec.sub')}</p>
+              </div>
+
+              <!-- Scene · Clipboard -->
+              <div class="ob-scene" data-accent="indigo">
+                <div class="ob-art ob-art-clip">
+                  <div class="ob-clip-row"><span class="ob-clip-ic">📋</span><span class="ob-clip-bar"></span></div>
+                  <div class="ob-clip-row"><span class="ob-clip-ic">🔗</span><span class="ob-clip-bar"></span></div>
+                  <div class="ob-clip-row"><span class="ob-clip-ic">🖼️</span><span class="ob-clip-bar"></span></div>
+                </div>
+                <h3 class="ob-title">{t('feat.clipboard.title')}</h3>
+                <p class="ob-sub">{t('ob.clip.sub')}</p>
+              </div>
+
+              <!-- Scene · QR Code -->
+              <div class="ob-scene" data-accent="teal">
+                <div class="ob-art ob-art-qr">
+                  <svg class="ob-qr" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect class="qf" x="4" y="4" width="18" height="18" rx="3"/><rect class="qfi" x="9" y="9" width="8" height="8" rx="1.5"/>
+                    <rect class="qf" x="42" y="4" width="18" height="18" rx="3"/><rect class="qfi" x="47" y="9" width="8" height="8" rx="1.5"/>
+                    <rect class="qf" x="4" y="42" width="18" height="18" rx="3"/><rect class="qfi" x="9" y="47" width="8" height="8" rx="1.5"/>
+                    <rect class="qm" x="29" y="6" width="5" height="5"/><rect class="qm" x="29" y="16" width="5" height="5"/>
+                    <rect class="qm" x="36" y="29" width="5" height="5"/><rect class="qm" x="46" y="36" width="5" height="5"/>
+                    <rect class="qm" x="29" y="42" width="5" height="5"/><rect class="qm" x="42" y="46" width="5" height="5"/>
+                    <rect class="qm" x="53" y="46" width="5" height="5"/><rect class="qm" x="29" y="53" width="5" height="5"/>
+                    <rect class="ob-qr-scan" x="2" y="0" width="60" height="3" rx="1.5"/>
+                  </svg>
+                </div>
+                <h3 class="ob-title">{t('feat.qr.title')}</h3>
+                <p class="ob-sub">{t('ob.qr.sub')}</p>
+              </div>
+
+              <!-- Scene · Keep Awake -->
+              <div class="ob-scene" data-accent="amber">
+                <div class="ob-art ob-art-awake">
+                  <span class="ob-steam"></span>
+                  <span class="ob-steam ob-steam-2"></span>
+                  <span class="ob-steam ob-steam-3"></span>
+                  <span class="ob-cup">☕</span>
+                </div>
+                <h3 class="ob-title">{t('feat.keepawake.title')}</h3>
+                <p class="ob-sub">{t('ob.awake.sub')}</p>
+              </div>
+
+              <!-- Scene · System Monitor -->
+              <div class="ob-scene" data-accent="green">
+                <div class="ob-art ob-art-mon">
+                  <div class="ob-mon-row"><span class="ob-mon-label">CPU</span><span class="ob-mon-track"><span class="ob-mon-fill ob-mon-cpu"></span></span></div>
+                  <div class="ob-mon-row"><span class="ob-mon-label">MEM</span><span class="ob-mon-track"><span class="ob-mon-fill ob-mon-mem"></span></span></div>
+                </div>
+                <h3 class="ob-title">{t('feat.monitor.title')}</h3>
+                <p class="ob-sub">{t('ob.mon.sub')}</p>
+              </div>
+
+              <!-- Scene · Toolbox -->
+              <div class="ob-scene" data-accent="blue">
+                <div class="ob-art ob-art-toolbox">
+                  <span class="ob-tool">🖼️</span>
+                  <span class="ob-tool">🎬</span>
+                  <span class="ob-tool">📄</span>
+                  <span class="ob-tool">🔤</span>
+                </div>
+                <h3 class="ob-title">{t('feat.toolbox.title')}</h3>
+                <p class="ob-sub">{t('ob.toolbox.sub')}</p>
+              </div>
+
+              <!-- Scene · Space Shortcut -->
+              <div class="ob-scene" data-accent="violet">
+                <div class="ob-art ob-art-space">
+                  <div class="ob-apps">
+                    <span class="ob-app">🧭</span>
+                    <span class="ob-app">✉️</span>
+                    <span class="ob-app">💬</span>
+                  </div>
+                  <span class="ob-key">{t('ob.space.key')}</span>
+                </div>
+                <h3 class="ob-title"><span>{t('ob.space.title')}</span> <span class="ob-pro">{t('feat.pro_badge')}</span></h3>
+                <p class="ob-sub">{t('ob.space.sub')}</p>
+              </div>
+
+              <!-- Scene · Password Vault + 2FA -->
+              <div class="ob-scene" data-accent="violet">
+                <div class="ob-art ob-art-vault">
+                  <span class="ob-pulse"></span>
+                  <span class="ob-pulse ob-pulse-2"></span>
+                  <span class="ob-lock">🔐</span>
+                </div>
+                <h3 class="ob-title"><span>{t('feat.vault.title')}</span> <span class="ob-pro">{t('feat.pro_badge')}</span></h3>
+                <p class="ob-sub">{t('ob.vault.sub')}</p>
+              </div>
+            </div>
+
+            <div class="ob-dots" id="ob-dots">
+              {Array.from({ length: 10 }).map((_, i) => (
+                <button type="button" class={i === 0 ? 'ob-dot is-active' : 'ob-dot'} aria-label={String(i + 1)}></button>
+              ))}
+            </div>
+
+            <div class="ob-nav">
+              <button type="button" class="ob-btn ob-btn-ghost ob-btn-back">{t('ob.back')}</button>
+              <button type="button" class="ob-btn ob-btn-next">{t('ob.next')}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SCREENSHOTS ====== -->
+    <section id="screenshots" class="shots">
+      <div class="section-head">
+        <h2>{t('shots.heading')}</h2>
+        <p>{t('shots.sub')}</p>
+      </div>
+
+      <!-- Showcase · Toolbox + Picture Converter -->
+      <div class="showcase" data-accent="amber">
+        <div class="showcase-copy">
+          <span class="showcase-tag">{t('show.toolbox.tag')}</span>
+          <h3>{t('show.toolbox.title')}</h3>
+          <p>{t('show.toolbox.desc')}</p>
+          <ul class="showcase-points">
+            <li>{t('show.toolbox.p1')}</li>
+            <li>{t('show.toolbox.p2')}</li>
+            <li>{t('show.toolbox.p3')}</li>
+          </ul>
+        </div>
+        <div class="showcase-art showcase-art-stack">
+          <img class="showcase-img showcase-img-back" src="/img/screenshots/toolbox.png" alt="Toolbox window with converters, editors and file tools" loading="lazy" />
+          <img class="showcase-img showcase-img-front" src="/img/screenshots/picture-converter.png" alt="Picture Converter — PNG to JPEG with drag-and-drop staging" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Showcase · Video Editor -->
+      <div class="showcase showcase-flip" data-accent="blue">
+        <div class="showcase-copy">
+          <span class="showcase-tag">{t('show.video.tag')}</span>
+          <h3>{t('show.video.title')}</h3>
+          <p>{t('show.video.desc')}</p>
+          <ul class="showcase-points">
+            <li>{t('show.video.p1')}</li>
+            <li>{t('show.video.p2')}</li>
+            <li>{t('show.video.p3')}</li>
+          </ul>
+        </div>
+        <div class="showcase-art">
+          <img class="showcase-img" src="/img/screenshots/video-editor.png" alt="Video Editor — trim, crop, speed, rotate and export" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Showcase · Space Shortcut (Pro) -->
+      <div class="showcase" data-accent="violet">
+        <div class="showcase-copy">
+          <span class="showcase-tag showcase-tag-pro">{t('feat.pro_badge')} · {t('show.space.tag')}</span>
+          <h3>{t('show.space.title')}</h3>
+          <p>{t('show.space.desc')}</p>
+          <ul class="showcase-points">
+            <li>{t('show.space.p1')}</li>
+            <li>{t('show.space.p2')}</li>
+            <li>{t('show.space.p3')}</li>
+          </ul>
+        </div>
+        <div class="showcase-art">
+          <img class="showcase-img" src="/img/screenshots/space-shortcut.png" alt="Space Shortcut settings — key bindings with launch counts" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="shots-divider"><span>{t('shots.more')}</span></div>
+
+      <div class="shot-row">
+        <figure class="shot wide">
+          <img src="/img/screenshots/screenshot-translate.png" alt="Screenshot annotator with translate panel" loading="lazy" />
+          <figcaption set:html={t('shots.cap1')}></figcaption>
+        </figure>
+      </div>
+
+      <div class="shot-row">
+        <figure class="shot">
+          <img src="/img/screenshots/qr-code.png" alt="QR Code generator" loading="lazy" />
+          <figcaption set:html={t('shots.cap2')}></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/screenshots/clipboard.png" alt="Clipboard history" loading="lazy" />
+          <figcaption set:html={t('shots.cap3')}></figcaption>
+        </figure>
+      </div>
+
+      <div class="shot-row">
+        <figure class="shot wide">
+          <img src="/img/screenshots/keep-awake.png" alt="Keep Awake with duration picker" loading="lazy" />
+          <figcaption set:html={t('shots.cap4')}></figcaption>
+        </figure>
+      </div>
+
+      <div class="shot-row">
+        <figure class="shot">
+          <img src="/img/screenshots/menu.png" alt="CapyBuddy menu-bar dropdown" loading="lazy" />
+          <figcaption set:html={t('shots.cap5')}></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/screenshots/settings-general.png" alt="General settings — theme, launch at login, language and permissions" loading="lazy" />
+          <figcaption set:html={t('shots.cap9')}></figcaption>
+        </figure>
+      </div>
+
+      <div class="shot-row shot-row-3">
+        <figure class="shot">
+          <img src="/img/screenshots/menu-bar.png" alt="Menu Bar settings — choose which tools appear" loading="lazy" />
+          <figcaption set:html={t('shots.cap6')}></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/screenshots/screenshot-settings.png" alt="Screenshot settings — choose a trigger shortcut" loading="lazy" />
+          <figcaption set:html={t('shots.cap7')}></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/img/screenshots/system-monitor.png" alt="System Monitor settings" loading="lazy" />
+          <figcaption set:html={t('shots.cap8')}></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====== FEATURES ====== -->
+    <section id="features" class="features">
+      <div class="section-head">
+        <h2>{t('features.heading')}</h2>
+        <p>{t('features.sub')}</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🧰</div>
+          <h3>{t('feat.toolbox.title')}</h3>
+          <p>{t('feat.toolbox.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⌃1</div>
+          <h3>{t('feat.screenshot.title')}</h3>
+          <p>{t('feat.screenshot.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">☕</div>
+          <h3>{t('feat.keepawake.title')}</h3>
+          <p>{t('feat.keepawake.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📋</div>
+          <h3>{t('feat.clipboard.title')}</h3>
+          <p>{t('feat.clipboard.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📈</div>
+          <h3>{t('feat.monitor.title')}</h3>
+          <p>{t('feat.monitor.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🖼️</div>
+          <h3>{t('feat.converters.title')}</h3>
+          <p>{t('feat.converters.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">▦</div>
+          <h3>{t('feat.qr.title')}</h3>
+          <p>{t('feat.qr.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🗜️</div>
+          <h3>{t('feat.compressor.title')}</h3>
+          <p>{t('feat.compressor.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⏺</div>
+          <h3>{t('feat.recording.title')}</h3>
+          <p>{t('feat.recording.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">✂️</div>
+          <h3>{t('feat.videoeditor.title')}</h3>
+          <p>{t('feat.videoeditor.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📄</div>
+          <h3>{t('feat.pdf.title')}</h3>
+          <p>{t('feat.pdf.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🔤</div>
+          <h3 set:html={t('feat.textkit.title')}></h3>
+          <p>{t('feat.textkit.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🗑️</div>
+          <h3>{t('feat.uninstaller.title')}</h3>
+          <p>{t('feat.uninstaller.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-pro">{t('feat.pro_badge')}</span>
+          <div class="feature-icon" aria-hidden="true">🔐</div>
+          <h3>{t('feat.vault.title')}</h3>
+          <p>{t('feat.vault.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-pro">{t('feat.pro_badge')}</span>
+          <div class="feature-icon" aria-hidden="true">🛡️</div>
+          <h3>{t('feat.auth.title')}</h3>
+          <p>{t('feat.auth.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-pro">{t('feat.pro_badge')}</span>
+          <div class="feature-icon" aria-hidden="true">␣</div>
+          <h3>{t('feat.space.title')}</h3>
+          <p>{t('feat.space.desc')}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== PRICING ====== -->
+    <section id="pricing" class="pricing">
+      <div class="section-head">
+        <h2>{t('pricing.heading')}</h2>
+        <p>{t('pricing.sub')}</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <header class="price-head">
+            <h3>{t('pricing.free.name')}</h3>
+            <div class="price"><span class="price-amount">{t('pricing.free.price')}</span></div>
+            <p class="price-tagline">{t('pricing.free.tagline')}</p>
+          </header>
+          <ul class="price-perks">
+            <li>{t('pricing.free.perk1')}</li>
+            <li>{t('pricing.free.perk2')}</li>
+            <li>{t('pricing.free.perk3')}</li>
+          </ul>
+          <a href="#download" class="btn btn-ghost price-cta">{t('pricing.free.cta')}</a>
+        </article>
+
+        <article class="price-card featured">
+          <span class="price-badge">{t('pricing.pro.badge')}</span>
+          <header class="price-head">
+            <h3>{t('pricing.pro.name')}</h3>
+            <div class="price">
+              <span class="price-amount">{t('pricing.pro.price')}</span>
+              <span class="price-note">{t('pricing.pro.price_note')}</span>
+            </div>
+            <p class="price-tagline">{t('pricing.pro.tagline')}</p>
+          </header>
+          <ul class="price-perks">
+            <li>{t('pricing.pro.perk1')}</li>
+            <li>{t('pricing.pro.perk2')}</li>
+            <li>{t('pricing.pro.perk3')}</li>
+            <li>{t('pricing.pro.perk4')}</li>
+            <li>{t('pricing.pro.perk5')}</li>
+          </ul>
+          <a href={CHECKOUT} target="_blank" rel="noopener" class="btn btn-primary price-cta">{t('pricing.pro.cta')}</a>
+        </article>
+      </div>
+
+      <p class="pricing-note">{t('pricing.note')}</p>
+    </section>
+
+    <!-- ====== FAQ ====== -->
+    <section id="faq" class="faq">
+      <div class="section-head">
+        <h2>{t('faq.heading')}</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>{t('faq.q1')}</summary>
+          <p>{t('faq.a1')}</p>
+        </details>
+        <details class="faq-item">
+          <summary>{t('faq.q2')}</summary>
+          <p>{t('faq.a2')}</p>
+        </details>
+        <details class="faq-item">
+          <summary>{t('faq.q3')}</summary>
+          <p>{t('faq.a3')}</p>
+        </details>
+        <details class="faq-item">
+          <summary>{t('faq.q4')}</summary>
+          <p>{t('faq.a4')}</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ====== DOWNLOAD ====== -->
+    <section id="download" class="download-band">
+      <div class="download-inner">
+        <img src="/img/macbuddy_icon.png" alt="" class="download-icon" />
+        <div>
+          <h2>{t('download.heading')}</h2>
+          <p set:html={t('download.sub')}></p>
+          <div class="cta-row">
+            <a href={DMG} class="btn btn-primary">
+              <span>{t('download.btn')}</span>
+              <small>{t('download.btn_sub')}</small>
+            </a>
+            <a href={GITHUB} target="_blank" rel="noopener" class="btn btn-ghost">{t('download.view')}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SUPPORT ====== -->
+    <section id="support" class="support">
+      <div class="section-head">
+        <h2 set:html={t('support.heading')}></h2>
+        <p>{t('support.sub')}</p>
+      </div>
+
+      <div class="support-grid">
+        <a class="support-card support-bug" href="support?kind=bug">
+          <div class="support-icon" aria-hidden="true">🐛</div>
+          <h3>{t('support.bug.title')}</h3>
+          <p>{t('support.bug.desc')}</p>
+          <span class="support-cta">{t('support.bug.cta')}</span>
+        </a>
+        <a class="support-card support-feature" href="support?kind=feature">
+          <div class="support-icon" aria-hidden="true">✨</div>
+          <h3>{t('support.feature.title')}</h3>
+          <p>{t('support.feature.desc')}</p>
+          <span class="support-cta">{t('support.feature.cta')}</span>
+        </a>
+        <a class="support-card support-question" href="support?kind=question">
+          <div class="support-icon" aria-hidden="true">💬</div>
+          <h3>{t('support.question.title')}</h3>
+          <p>{t('support.question.desc')}</p>
+          <span class="support-cta">{t('support.question.cta')}</span>
+        </a>
+      </div>
+
+      <p class="support-note" set:html={t('support.note')}></p>
+    </section>
+  </main>
+
+  <Footer lang={locale} variant="home" />
+</Base>
+
+<script>
+  // Onboarding showcase carousel (auto-cycles; dots & Back/Next clickable).
+  function initOnboarding() {
+    const card = document.getElementById('ob-card');
+    if (!card) return;
+    const scenes = Array.prototype.slice.call(card.querySelectorAll('.ob-scene'));
+    const dots = Array.prototype.slice.call(card.querySelectorAll('.ob-dot'));
+    if (!scenes.length) return;
+    const ACCENTS: Record<string, string> = {
+      blue: '#4a72ff', orange: '#d97a2c', red: '#e5484d', violet: '#7a5cff',
+      indigo: '#5b5bd6', teal: '#0fb5ae', amber: '#d9a441', green: '#2f9e6b',
+    };
+
+    let i = 0;
+    function show(n: number) {
+      i = (n + scenes.length) % scenes.length;
+      scenes.forEach((s: Element, k: number) => s.classList.toggle('is-active', k === i));
+      dots.forEach((d: Element, k: number) => d.classList.toggle('is-active', k === i));
+      const accent = ACCENTS[(scenes[i] as HTMLElement).getAttribute('data-accent') || 'blue'] || ACCENTS.blue;
+      (card as HTMLElement).style.setProperty('--ob-accent', accent);
+      card.setAttribute('data-scene', String(i));
+    }
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() { if (reduce) return; stop(); timer = setInterval(() => show(i + 1), 3000); }
+
+    dots.forEach((d: Element, k: number) => d.addEventListener('click', () => { show(k); start(); }));
+    const back = card.querySelector('.ob-btn-back');
+    const next = card.querySelector('.ob-btn-next');
+    if (back) back.addEventListener('click', () => { show(i - 1); start(); });
+    if (next) next.addEventListener('click', () => { show(i + 1); start(); });
+
+    show(0);
+    start();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOnboarding);
+  } else {
+    initOnboarding();
+  }
+</script>

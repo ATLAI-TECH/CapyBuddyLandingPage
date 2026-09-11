@@ -1,0 +1,41 @@
+---
+import { useT, localePath } from '../i18n/index.js';
+
+// variant: 'home' (full nav with in-page anchors) | 'sub'
+const { lang, variant = 'home' } = Astro.props;
+const t = useT(lang);
+const home = localePath(lang);
+const anchor = (hash) => (variant === 'home' ? hash : home + hash);
+const GITHUB = 'https://github.com/ATLAI-TECH/CapyBuddy-releases';
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/img/menubar_logo.png" alt="" class="logo-mark" />
+      <span>CapyBuddy · by ATLAI</span>
+    </div>
+    <nav class="footer-nav">
+      {variant === 'home' ? (
+        <>
+          <a href="#features">{t('nav.features')}</a>
+          <a href="#screenshots">{t('nav.screenshots')}</a>
+          <a href="#pricing">{t('nav.pricing')}</a>
+          <a href="#support">{t('nav.support')}</a>
+          <a href="#faq">{t('nav.faq')}</a>
+        </>
+      ) : (
+        <>
+          <a href={home}>{t('nav.home')}</a>
+          <a href={anchor('#features')}>{t('nav.features')}</a>
+        </>
+      )}
+      <a href={GITHUB} target="_blank" rel="noopener">{t('nav.github')}</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      {variant === 'home' && (
+        <a href="https://termbuddy.atlai.co.uk/" target="_blank" rel="noopener">TermBuddy ↗</a>
+      )}
+    </nav>
+    <p class="footer-fine" set:html={t('footer.fine')}></p>
+  </div>
+</footer>

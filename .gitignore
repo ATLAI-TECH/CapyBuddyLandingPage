@@ -15,7 +15,9 @@
 # Deploy log written on the server
 deploy.log
 
-# Build output (in case we add a bundler later)
+# Build output & tooling
 node_modules/
 dist/
 .cache/
+.astro/
+.wrangler/

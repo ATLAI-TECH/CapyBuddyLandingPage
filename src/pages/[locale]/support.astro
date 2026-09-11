@@ -1,0 +1,14 @@
+---
+import Support from '../../components/pages/Support.astro';
+import { LOCALES, DEFAULT_LOCALE } from '../../i18n/index.js';
+
+export function getStaticPaths() {
+  return LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((locale) => ({
+    params: { locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+---
+<Support locale={locale} />
