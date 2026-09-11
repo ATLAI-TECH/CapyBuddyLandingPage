@@ -18,6 +18,8 @@ deploy.log
 # Build output & tooling
 node_modules/
 dist/
+.dist-build/
+dist.old/
 .cache/
 .astro/
 .wrangler/

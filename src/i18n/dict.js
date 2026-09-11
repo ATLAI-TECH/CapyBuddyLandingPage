@@ -24,7 +24,6 @@ export const DICT = {
       'hero.title': 'Your friendly<br/>Mac companion.',
       'hero.lede': "Screenshot with OCR & translate, screen recording, clipboard history, and a whole free Toolbox — converters, PDF tools, QR codes, text utilities and more. One tidy buddy in your menu bar, with an optional Pro unlock for the power features.",
       'hero.btn_download': 'Download CapyBuddy',
-      'hero.btn_download_sub': 'Free · No ads',
       'hero.btn_inside': "See what's inside →",
       'hero.meta': 'No ads. No accounts. No subscriptions.',
 
@@ -226,7 +225,6 @@ export const DICT = {
       'hero.title': 'Votre compagnon<br/>Mac amical.',
       'hero.lede': "Capture d'écran avec OCR et traduction, enregistrement d'écran, historique du presse-papiers et toute une boîte à outils gratuite — convertisseurs, outils PDF, QR codes, utilitaires de texte et plus encore. Un compagnon bien rangé dans votre barre de menus, avec un déblocage Pro optionnel pour les fonctions avancées.",
       'hero.btn_download': 'Télécharger CapyBuddy',
-      'hero.btn_download_sub': 'Gratuit · Sans pub',
       'hero.btn_inside': 'Découvrir le contenu →',
       'hero.meta': 'Sans pub. Sans compte. Sans abonnement.',
 
@@ -428,7 +426,6 @@ export const DICT = {
       'hero.title': 'Dein freundlicher<br/>Mac-Begleiter.',
       'hero.lede': 'Screenshots mit OCR und Übersetzung, Bildschirmaufnahme, Zwischenablage-Historie und eine ganze kostenlose Toolbox — Konverter, PDF-Tools, QR-Codes, Text-Utilities und mehr. Ein ordentlicher Begleiter in deiner Menüleiste, mit optionalem Pro-Upgrade für die Power-Funktionen.',
       'hero.btn_download': 'CapyBuddy herunterladen',
-      'hero.btn_download_sub': 'Kostenlos · Werbefrei',
       'hero.btn_inside': 'Inhalt anschauen →',
       'hero.meta': 'Keine Werbung. Keine Konten. Keine Abos.',
 
@@ -630,7 +627,6 @@ export const DICT = {
       'hero.title': '你贴心的<br/>Mac 小伙伴。',
       'hero.lede': '截图支持 OCR 与翻译、屏幕录制、剪贴板历史，还有一整个免费工具箱 —— 格式转换、PDF 工具、二维码、文本工具等等。菜单栏里一位利落的小伙伴，可选 Pro 解锁强力功能。',
       'hero.btn_download': '下载 CapyBuddy',
-      'hero.btn_download_sub': '免费 · 无广告',
       'hero.btn_inside': '看看里面有什么 →',
       'hero.meta': '无广告，无账号，无订阅。',
 
@@ -832,7 +828,6 @@ export const DICT = {
       'hero.title': 'Tu amigable<br/>compañero para Mac.',
       'hero.lede': 'Captura con OCR y traducción, grabación de pantalla, historial del portapapeles y toda una caja de herramientas gratuita — conversores, herramientas PDF, códigos QR, utilidades de texto y más. Un compañero ordenado en tu barra de menús, con un desbloqueo Pro opcional para las funciones avanzadas.',
       'hero.btn_download': 'Descargar CapyBuddy',
-      'hero.btn_download_sub': 'Gratis · Sin anuncios',
       'hero.btn_inside': 'Ver qué contiene →',
       'hero.meta': 'Sin anuncios. Sin cuentas. Sin suscripciones.',
 
@@ -1034,7 +1029,6 @@ export const DICT = {
       'hero.title': 'Дружелюбный<br/>помощник для Mac.',
       'hero.lede': 'Скриншоты с OCR и переводом, запись экрана, история буфера обмена и целый бесплатный набор инструментов — конвертеры, инструменты для PDF, QR-коды, текстовые утилиты и не только. Один аккуратный помощник в вашей строке меню, с опциональным Pro-разблокированием мощных функций.',
       'hero.btn_download': 'Скачать CapyBuddy',
-      'hero.btn_download_sub': 'Бесплатно · Без рекламы',
       'hero.btn_inside': 'Заглянуть внутрь →',
       'hero.meta': 'Без рекламы. Без аккаунтов. Без подписок.',
 
