@@ -2,13 +2,89 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
-import { useT } from '../../i18n/index.js';
+import { Image } from 'astro:assets';
+import { useT, localePath } from '../../i18n/index.js';
+
+// Screenshots live in src/assets so Astro can emit WebP with intrinsic
+// width/height and a content-hashed filename. Anything under public/ is
+// copied verbatim and stays an unoptimised PNG.
+// The 512px icon in public/ stays put — it is the favicon/og:image and those
+// want a stable URL. On-page it only ever renders small, so use the 256px one.
+import appIcon from '../../assets/app-icon.png';
+import shotToolbox from '../../assets/screenshots/toolbox.png';
+import shotPictureConverter from '../../assets/screenshots/picture-converter.png';
+import shotVideoEditor from '../../assets/screenshots/video-editor.png';
+import shotSpaceShortcut from '../../assets/screenshots/space-shortcut.png';
+import shotTranslate from '../../assets/screenshots/screenshot-translate.png';
+import shotQrCode from '../../assets/screenshots/qr-code.png';
+import shotClipboard from '../../assets/screenshots/clipboard.png';
+import shotKeepAwake from '../../assets/screenshots/keep-awake.png';
+import shotMenu from '../../assets/screenshots/menu.png';
+import shotSettingsGeneral from '../../assets/screenshots/settings-general.png';
+import shotMenuBar from '../../assets/screenshots/menu-bar.png';
+import shotScreenshotSettings from '../../assets/screenshots/screenshot-settings.png';
+import shotSystemMonitor from '../../assets/screenshots/system-monitor.png';
 
 const { locale = 'en' } = Astro.props;
 const t = useT(locale);
 const GITHUB = 'https://github.com/ATLAI-TECH/CapyBuddy-releases';
 const DMG = 'https://github.com/ATLAI-TECH/CapyBuddy-releases/releases/latest/download/CapyBuddy.dmg';
 const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb-9415-cd175bcdc141';
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://capybuddy.atlai.co.uk';
+const pageUrl = site + localePath(locale, '');
+
+// Structured data. Prices mirror the Pricing section below — keep them in sync.
+const publisher = {
+  '@type': 'Organization',
+  name: 'ATLAI',
+  url: 'https://atlai.co.uk',
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'CapyBuddy',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'macOS',
+    url: pageUrl,
+    downloadUrl: DMG,
+    image: site + '/img/macbuddy_icon.png',
+    description: t('hero.lede'),
+    inLanguage: locale,
+    softwareHelp: site + localePath(locale, 'support'),
+    publisher,
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Free',
+        price: '0',
+        priceCurrency: 'GBP',
+        availability: 'https://schema.org/InStock',
+        url: pageUrl,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Pro',
+        price: '1.99',
+        priceCurrency: 'GBP',
+        availability: 'https://schema.org/InStock',
+        url: CHECKOUT,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: locale,
+    mainEntity: [1, 2, 3, 4].map((n) => ({
+      '@type': 'Question',
+      name: t(`faq.q${n}`),
+      acceptedAnswer: { '@type': 'Answer', text: t(`faq.a${n}`) },
+    })),
+  },
+];
 ---
 <Base
   lang={locale}
@@ -17,6 +93,7 @@ const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb
   description="CapyBuddy is a friendly menu-bar app for macOS. Screenshot with OCR & translate, screen recording, clipboard history, and a whole free Toolbox — converters, PDF tools, QR codes and more. Pro adds a KeePass password vault, 2FA codes, and Space shortcuts."
   ogTitle="CapyBuddy — Your friendly Mac companion"
   ogDescription="Screenshot, screen recording & a whole free toolbox in your menu bar — with an optional one-time Pro unlock."
+  jsonLd={jsonLd}
 >
   <Header lang={locale} variant="home" basePath="" />
 
@@ -42,7 +119,7 @@ const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb
               <!-- Scene · Welcome -->
               <div class="ob-scene is-active" data-accent="blue">
                 <div class="ob-art ob-art-welcome">
-                  <img src="/img/macbuddy_icon.png" alt="" class="ob-appicon" />
+                  <Image src={appIcon} alt="" class="ob-appicon" width={256} height={256} loading="eager" />
                 </div>
                 <h3 class="ob-title">{t('ob.welcome.title')}</h3>
                 <p class="ob-sub">{t('ob.welcome.sub')}</p>
@@ -198,8 +275,8 @@ const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb
           </ul>
         </div>
         <div class="showcase-art showcase-art-stack">
-          <img class="showcase-img showcase-img-back" src="/img/screenshots/toolbox.png" alt="Toolbox window with converters, editors and file tools" loading="lazy" />
-          <img class="showcase-img showcase-img-front" src="/img/screenshots/picture-converter.png" alt="Picture Converter — PNG to JPEG with drag-and-drop staging" loading="lazy" />
+          <Image class="showcase-img showcase-img-back" src={shotToolbox} alt="Toolbox window with converters, editors and file tools" loading="lazy" />
+          <Image class="showcase-img showcase-img-front" src={shotPictureConverter} alt="Picture Converter — PNG to JPEG with drag-and-drop staging" loading="lazy" />
         </div>
       </div>
 
@@ -216,7 +293,7 @@ const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb
           </ul>
         </div>
         <div class="showcase-art">
-          <img class="showcase-img" src="/img/screenshots/video-editor.png" alt="Video Editor — trim, crop, speed, rotate and export" loading="lazy" />
+          <Image class="showcase-img" src={shotVideoEditor} alt="Video Editor — trim, crop, speed, rotate and export" loading="lazy" />
         </div>
       </div>
 
@@ -233,7 +310,7 @@ const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb
           </ul>
         </div>
         <div class="showcase-art">
-          <img class="showcase-img" src="/img/screenshots/space-shortcut.png" alt="Space Shortcut settings — key bindings with launch counts" loading="lazy" />
+          <Image class="showcase-img" src={shotSpaceShortcut} alt="Space Shortcut settings — key bindings with launch counts" loading="lazy" />
         </div>
       </div>
 
@@ -241,51 +318,51 @@ const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb
 
       <div class="shot-row">
         <figure class="shot wide">
-          <img src="/img/screenshots/screenshot-translate.png" alt="Screenshot annotator with translate panel" loading="lazy" />
+          <Image src={shotTranslate} alt="Screenshot annotator with translate panel" loading="lazy" />
           <figcaption set:html={t('shots.cap1')}></figcaption>
         </figure>
       </div>
 
       <div class="shot-row">
         <figure class="shot">
-          <img src="/img/screenshots/qr-code.png" alt="QR Code generator" loading="lazy" />
+          <Image src={shotQrCode} alt="QR Code generator" loading="lazy" />
           <figcaption set:html={t('shots.cap2')}></figcaption>
         </figure>
         <figure class="shot">
-          <img src="/img/screenshots/clipboard.png" alt="Clipboard history" loading="lazy" />
+          <Image src={shotClipboard} alt="Clipboard history" loading="lazy" />
           <figcaption set:html={t('shots.cap3')}></figcaption>
         </figure>
       </div>
 
       <div class="shot-row">
         <figure class="shot wide">
-          <img src="/img/screenshots/keep-awake.png" alt="Keep Awake with duration picker" loading="lazy" />
+          <Image src={shotKeepAwake} alt="Keep Awake with duration picker" loading="lazy" />
           <figcaption set:html={t('shots.cap4')}></figcaption>
         </figure>
       </div>
 
       <div class="shot-row">
         <figure class="shot">
-          <img src="/img/screenshots/menu.png" alt="CapyBuddy menu-bar dropdown" loading="lazy" />
+          <Image src={shotMenu} alt="CapyBuddy menu-bar dropdown" loading="lazy" />
           <figcaption set:html={t('shots.cap5')}></figcaption>
         </figure>
         <figure class="shot">
-          <img src="/img/screenshots/settings-general.png" alt="General settings — theme, launch at login, language and permissions" loading="lazy" />
+          <Image src={shotSettingsGeneral} alt="General settings — theme, launch at login, language and permissions" loading="lazy" />
           <figcaption set:html={t('shots.cap9')}></figcaption>
         </figure>
       </div>
 
       <div class="shot-row shot-row-3">
         <figure class="shot">
-          <img src="/img/screenshots/menu-bar.png" alt="Menu Bar settings — choose which tools appear" loading="lazy" />
+          <Image src={shotMenuBar} alt="Menu Bar settings — choose which tools appear" loading="lazy" />
           <figcaption set:html={t('shots.cap6')}></figcaption>
         </figure>
         <figure class="shot">
-          <img src="/img/screenshots/screenshot-settings.png" alt="Screenshot settings — choose a trigger shortcut" loading="lazy" />
+          <Image src={shotScreenshotSettings} alt="Screenshot settings — choose a trigger shortcut" loading="lazy" />
           <figcaption set:html={t('shots.cap7')}></figcaption>
         </figure>
         <figure class="shot">
-          <img src="/img/screenshots/system-monitor.png" alt="System Monitor settings" loading="lazy" />
+          <Image src={shotSystemMonitor} alt="System Monitor settings" loading="lazy" />
           <figcaption set:html={t('shots.cap8')}></figcaption>
         </figure>
       </div>
@@ -459,7 +536,7 @@ const CHECKOUT = 'https://atlai.lemonsqueezy.com/checkout/buy/166e5d82-24fa-43bb
     <!-- ====== DOWNLOAD ====== -->
     <section id="download" class="download-band">
       <div class="download-inner">
-        <img src="/img/macbuddy_icon.png" alt="" class="download-icon" />
+        <Image src={appIcon} alt="" class="download-icon" width={256} height={256} />
         <div>
           <h2>{t('download.heading')}</h2>
           <p set:html={t('download.sub')}></p>

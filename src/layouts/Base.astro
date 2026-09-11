@@ -11,6 +11,8 @@ const {
   // Root-relative path shared across locales (e.g. '' for home, 'support').
   // When null the page is single-locale (legal pages) and emits no hreflang.
   basePath = null,
+  // Array of schema.org objects, emitted as one ld+json block per entry.
+  jsonLd = [],
 } = Astro.props;
 
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://capybuddy.atlai.co.uk';
@@ -55,6 +57,17 @@ const canonical = site + canonicalPath;
   <meta property="og:image" content={site + '/img/macbuddy_icon.png'} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="CapyBuddy" />
+  <meta property="og:locale" content={lang} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={ogTitle ?? title} />
+  <meta name="twitter:description" content={ogDescription ?? description} />
+  <meta name="twitter:image" content={site + '/img/macbuddy_icon.png'} />
+
+  {jsonLd.map((entry) => (
+    <script type="application/ld+json" set:html={JSON.stringify(entry)} />
+  ))}
 </head>
 <body>
   <slot />
