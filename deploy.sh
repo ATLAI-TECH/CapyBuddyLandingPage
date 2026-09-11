@@ -7,6 +7,10 @@ REPO=/www/wwwroot/CapyBuddyLandingPage
 LOG="$REPO/deploy.log"
 BUILD_DIR="$REPO/.dist-build"
 
+# node/npm live under nvm, which cron and systemd do not put on PATH.
+NODE_BIN=/root/.nvm/versions/node/v24.13.1/bin
+export PATH="$NODE_BIN:$PATH"
+
 cd "$REPO" || exit 1
 
 fail() {
