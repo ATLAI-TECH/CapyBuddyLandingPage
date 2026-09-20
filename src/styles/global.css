@@ -613,20 +613,6 @@ section { padding: 96px 28px; }
 }
 .footer-nav a { color: var(--ink-soft); }
 .footer-nav a:hover { color: var(--ink); text-decoration: none; }
-.footer-badges {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 4px;
-}
-.footer-badges a { display: inline-block; line-height: 0; border-radius: 8px; }
-.footer-badges img {
-  height: 44px;
-  width: auto;
-  opacity: 0.85;
-  transition: opacity 0.2s, transform 0.2s;
-}
-.footer-badges a:hover img { opacity: 1; transform: translateY(-1px); }
 .footer-fine {
   font-size: 13px;
   color: var(--ink-faint);
