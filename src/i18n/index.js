@@ -1,6 +1,11 @@
 // i18n helpers for the static build.
 // The copy itself lives in ./dict.js (auto-extracted from the legacy site).
-import { DICT, LANGS } from './dict.js';
+import { DICT as BASE, LANGS } from './dict.js';
+import { EXTRA } from './dict-writing.js';
+
+// dict.js is the legacy extract; dict-writing.js adds the 2026-11 copy and
+// replaces the lines that changed with it.
+const DICT = Object.fromEntries(Object.keys(BASE).map((code) => [code, { ...BASE[code], ...(EXTRA[code] || {}) }]));
 
 export { LANGS, DICT };
 

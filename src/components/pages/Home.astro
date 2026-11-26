@@ -4,6 +4,8 @@ import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import { Image } from 'astro:assets';
 import { useT, localePath } from '../../i18n/index.js';
+import WritingDemos from '../WritingDemos.astro';
+import MiniDemos from '../MiniDemos.astro';
 
 // Screenshots live in src/assets so Astro can emit WebP with intrinsic
 // width/height and a content-hashed filename. Anything under public/ is
@@ -78,7 +80,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: locale,
-    mainEntity: [1, 2, 3, 4].map((n) => ({
+    mainEntity: [1, 2, 3, 4, 5].map((n) => ({
       '@type': 'Question',
       name: t(`faq.q${n}`),
       acceptedAnswer: { '@type': 'Answer', text: t(`faq.a${n}`) },
@@ -90,9 +92,9 @@ const jsonLd = [
   lang={locale}
   basePath=""
   title={t('doc.title')}
-  description="CapyBuddy is a friendly menu-bar app for macOS. Screenshot with OCR & translate, screen recording, clipboard history, and a whole free Toolbox — converters, PDF tools, QR codes and more. Pro adds a KeePass password vault, 2FA codes, and Space shortcuts."
+  description="CapyBuddy is a friendly menu-bar app for macOS. Fix grammar, translate and look words up in any app; screenshot with OCR & translate, screen recording, clipboard history, and a whole free Toolbox. Pro adds AI grammar and polish, a KeePass password vault, 2FA codes, and Space shortcuts."
   ogTitle="CapyBuddy — Your friendly Mac companion"
-  ogDescription="Screenshot, screen recording & a whole free toolbox in your menu bar — with an optional one-time Pro unlock."
+  ogDescription="Grammar, translation and a dictionary in any app, plus screenshots, screen recording & a whole free toolbox in your menu bar — with an optional one-time Pro unlock."
   jsonLd={jsonLd}
 >
   <Header lang={locale} variant="home" basePath="" />
@@ -109,6 +111,7 @@ const jsonLd = [
             <a href="#download" class="btn btn-primary">
               <span>{t('hero.btn_download')}</span>
             </a>
+            <a href="#writing" class="btn btn-ghost">{t('hero.btn_inside')}</a>
           </div>
           <p class="hero-meta">{t('hero.meta')}</p>
         </div>
@@ -138,6 +141,15 @@ const jsonLd = [
                 </div>
                 <h3 class="ob-title">{t('ob.shot.title')}</h3>
                 <p class="ob-sub">{t('ob.shot.sub')}</p>
+              </div>
+
+              <!-- Scene · Grammar & Translate -->
+              <div class="ob-scene" data-accent="violet">
+                <div class="ob-art ob-art-write">
+                  <span class="ob-write-line"><u>Their</u> are three <u>reason</u>.<b>There are three reasons.</b></span>
+                </div>
+                <h3 class="ob-title">{t('ob.write.title')}</h3>
+                <p class="ob-sub">{t('ob.write.sub')}</p>
               </div>
 
               <!-- Scene · Screen Recording -->
@@ -241,7 +253,7 @@ const jsonLd = [
             </div>
 
             <div class="ob-dots" id="ob-dots">
-              {Array.from({ length: 10 }).map((_, i) => (
+              {Array.from({ length: 11 }).map((_, i) => (
                 <button type="button" class={i === 0 ? 'ob-dot is-active' : 'ob-dot'} aria-label={String(i + 1)}></button>
               ))}
             </div>
@@ -255,12 +267,17 @@ const jsonLd = [
       </div>
     </section>
 
+    <!-- ====== WRITING (simulated demos) ====== -->
+    <WritingDemos locale={locale} />
+
     <!-- ====== SCREENSHOTS ====== -->
     <section id="screenshots" class="shots">
       <div class="section-head">
         <h2>{t('shots.heading')}</h2>
         <p>{t('shots.sub')}</p>
       </div>
+
+      <MiniDemos locale={locale} />
 
       <!-- Showcase · Toolbox + Picture Converter -->
       <div class="showcase" data-accent="amber">
@@ -387,6 +404,16 @@ const jsonLd = [
           <p>{t('feat.screenshot.desc')}</p>
         </article>
         <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🌐</div>
+          <h3>{t('feat.translate.title')}</h3>
+          <p>{t('feat.translate.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📖</div>
+          <h3>{t('feat.lookup.title')}</h3>
+          <p>{t('feat.lookup.desc')}</p>
+        </article>
+        <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">☕</div>
           <h3>{t('feat.keepawake.title')}</h3>
           <p>{t('feat.keepawake.desc')}</p>
@@ -443,6 +470,12 @@ const jsonLd = [
         </article>
         <article class="feature-card">
           <span class="feature-pro">{t('feat.pro_badge')}</span>
+          <div class="feature-icon" aria-hidden="true">✍️</div>
+          <h3>{t('feat.write.title')}</h3>
+          <p>{t('feat.write.desc')}</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-pro">{t('feat.pro_badge')}</span>
           <div class="feature-icon" aria-hidden="true">🔐</div>
           <h3>{t('feat.vault.title')}</h3>
           <p>{t('feat.vault.desc')}</p>
@@ -478,6 +511,7 @@ const jsonLd = [
           </header>
           <ul class="price-perks">
             <li>{t('pricing.free.perk1')}</li>
+            <li>{t('pricing.free.perk4')}</li>
             <li>{t('pricing.free.perk2')}</li>
             <li>{t('pricing.free.perk3')}</li>
           </ul>
@@ -495,6 +529,7 @@ const jsonLd = [
             <p class="price-tagline">{t('pricing.pro.tagline')}</p>
           </header>
           <ul class="price-perks">
+            <li>{t('pricing.pro.perk6')}</li>
             <li>{t('pricing.pro.perk1')}</li>
             <li>{t('pricing.pro.perk2')}</li>
             <li>{t('pricing.pro.perk3')}</li>
@@ -529,6 +564,10 @@ const jsonLd = [
         <details class="faq-item">
           <summary>{t('faq.q4')}</summary>
           <p>{t('faq.a4')}</p>
+        </details>
+        <details class="faq-item">
+          <summary>{t('faq.q5')}</summary>
+          <p>{t('faq.a5')}</p>
         </details>
       </div>
     </section>

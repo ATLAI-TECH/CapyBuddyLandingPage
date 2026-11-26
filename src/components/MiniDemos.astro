@@ -1,0 +1,44 @@
+---
+// Three small looping simulations of everyday tools (CSS only, no script):
+// capture-and-translate, clipboard search, Space shortcut.
+import { useT } from '../i18n/index.js';
+
+const { locale = 'en' } = Astro.props;
+const t = useT(locale);
+---
+<div class="minis">
+  <figure class="mini" data-accent="orange">
+    <div class="mini-stage mini-shot" aria-hidden="true">
+      <div class="ms-page">
+        <i></i><i></i>
+        <div class="ms-text">
+          <span class="ms-en">Der Zug fährt um 9 Uhr ab.</span>
+          <span class="ms-tr">The train leaves at 9.</span>
+        </div>
+        <i></i>
+      </div>
+      <div class="ms-rect"><span class="ms-size">412 × 96</span></div>
+      <div class="ms-bar"><b>✎</b><b>T</b><b class="ms-hot">文A</b><b>📌</b><b>⧉</b></div>
+    </div>
+    <figcaption><strong>{t('feat.screenshot.title')} <kbd>⌃1</kbd></strong>{t('m.shot.cap')}</figcaption>
+  </figure>
+
+  <figure class="mini" data-accent="indigo">
+    <div class="mini-stage mini-clip" aria-hidden="true">
+      <div class="mc-search"><span>🔍</span><em></em></div>
+      <div class="mc-row mc-r1"><span>🔗</span><b>https://doi.org/10.1038/s41586</b></div>
+      <div class="mc-row mc-r2"><span>📋</span><b>Invoice #2025-118 · £420.00</b></div>
+      <div class="mc-row mc-r3"><span>🖼️</span><b>figure-2-final.png</b></div>
+      <div class="mc-row mc-r4"><span>📋</span><b>Meeting moved to Thursday 3 pm</b></div>
+    </div>
+    <figcaption><strong>{t('feat.clipboard.title')} <kbd>⇧⌘V</kbd></strong>{t('m.clip.cap')}</figcaption>
+  </figure>
+
+  <figure class="mini" data-accent="violet">
+    <div class="mini-stage mini-space" aria-hidden="true">
+      <div class="mp-apps"><span class="mp-app mp-a1">🧭</span><span class="mp-app mp-a2">✉️</span><span class="mp-app mp-a3">💬</span></div>
+      <div class="mp-keys"><kbd class="mp-key mp-space">space</kbd><span>+</span><kbd class="mp-key mp-letter"><i>S</i><i>M</i><i>W</i></kbd></div>
+    </div>
+    <figcaption><strong>{t('feat.space.title')} <span class="mini-pro">{t('feat.pro_badge')}</span></strong>{t('m.space.cap')}</figcaption>
+  </figure>
+</div>

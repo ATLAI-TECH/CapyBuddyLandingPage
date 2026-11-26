@@ -1,0 +1,245 @@
+---
+// "Write better, in any app": three simulated demos of Grammar & Translate.
+// Nothing here is a screenshot: each demo is plain HTML that a tiny step
+// engine (bottom of this file) walks through, so it stays sharp at any size,
+// weighs a few KB and loops for ever. The words inside the fake windows stay
+// English / Chinese in every locale: they show the app correcting English and
+// translating to Chinese; the copy around them is localised.
+import { useT } from '../i18n/index.js';
+
+const { locale = 'en' } = Astro.props;
+const t = useT(locale);
+---
+<section id="writing" class="writing">
+  <div class="section-head">
+    <span class="eyebrow eyebrow-new">{t('w.eyebrow')}</span>
+    <h2>{t('w.heading')}</h2>
+    <p>{t('w.sub')}</p>
+  </div>
+
+  <!-- ============ 1 · Fix & Polish ============ -->
+  <div class="showcase" data-accent="violet">
+    <div class="showcase-copy">
+      <span class="showcase-tag showcase-tag-pro">{t('feat.pro_badge')} · {t('w.fix.tag')}</span>
+      <h3>{t('w.fix.title')}</h3>
+      <p>{t('w.fix.desc')}</p>
+      <ul class="showcase-points">
+        <li>{t('w.fix.p1')}</li>
+        <li>{t('w.fix.p2')}</li>
+        <li>{t('w.fix.p3')}</li>
+      </ul>
+    </div>
+    <div class="showcase-art demo-art">
+      <div class="demo demo-fix" data-demo data-steps="1100,1000,1100,1500,3000,700,2400" aria-hidden="true">
+        <div class="mac-win doc-win">
+          <div class="mac-bar"><i></i><i></i><i></i><span>Manuscript.docx</span></div>
+          <div class="doc-body">
+            <p class="doc-line doc-dim">Results</p>
+            <p class="doc-p" data-from="0" data-to="6">
+              <span class="sel"><span class="sel-bg"></span>Their are three reason why the mutant flower earlier then the wild type.</span>
+            </p>
+            <p class="doc-p doc-after" data-from="6">
+              <mark>There</mark> are three <mark>reasons</mark> why the mutant <mark>flowers</mark> earlier <mark>than</mark> the wild type.
+            </p>
+            <p class="doc-line doc-dim doc-skel"><b></b><b></b><b></b></p>
+            <div class="bubble" data-from="2" data-to="3">
+              <span class="bubble-btn bubble-hot">✨ Polish</span><span class="bubble-sep"></span><span class="bubble-btn">💬 Translate</span>
+            </div>
+            <div class="toast" data-from="6">Replaced · ⌘Z to undo</div>
+          </div>
+        </div>
+        <div class="gb-panel" data-from="3" data-to="6">
+          <div class="gb-tabs"><span>Fix</span><span class="on">Polish</span><span>Translate</span><span>Tone</span><em>This Mac · built-in model</em></div>
+          <div class="gb-body">
+            <div class="gb-wait" data-from="3" data-to="4"><span class="spin"></span>Waiting for the model…</div>
+            <p class="gb-diff" data-from="4" data-to="6">
+              <del>Their</del><ins>There</ins> are three <del>reason</del><ins>reasons</ins> why the mutant <del>flower</del><ins>flowers</ins> earlier <del>then</del><ins>than</ins> the wild type.
+            </p>
+          </div>
+          <div class="gb-foot" data-from="4" data-to="6">
+            <span class="gb-count">4/4 accepted</span>
+            <span class="gb-btn gb-primary">Replace</span><span class="gb-btn">Copy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 2 · Translate ============ -->
+  <div class="showcase showcase-flip" data-accent="blue">
+    <div class="showcase-copy">
+      <span class="showcase-tag">{t('w.free_badge')} · {t('w.tr.tag')}</span>
+      <h3>{t('w.tr.title')}</h3>
+      <p>{t('w.tr.desc')}</p>
+      <ul class="showcase-points">
+        <li>{t('w.tr.p1')}</li>
+        <li>{t('w.tr.p2')}</li>
+        <li>{t('w.tr.p3')}</li>
+      </ul>
+    </div>
+    <div class="showcase-art demo-art">
+      <div class="demo demo-tr" data-demo data-steps="900,1500,2800,1900,1300,2800,2200" aria-hidden="true">
+        <div class="gb-panel gb-panel-static">
+          <div class="gb-tabs"><span>Fix</span><span>Polish</span><span class="on">Translate</span><span>Tone</span><em>AI · your model</em></div>
+          <div class="gb-lang">
+            <span class="gb-pill">English</span><span class="gb-swap">⇄</span><span class="gb-pill">Chinese, Simplified</span>
+            <span class="gb-seg"><i>System</i><i class="on">AI</i><i>AI + polish</i></span>
+          </div>
+          <div class="gb-panes">
+            <div class="gb-pane gb-pane-src">
+              <small>Original · English</small>
+              <p data-from="1">We measured flowering time in three independent lines. The mutant flowered about five days earlier than the wild type.</p>
+            </div>
+            <div class="gb-pane gb-pane-out">
+              <small>Translation · Chinese, Simplified</small>
+              <div class="gb-wait" data-from="1" data-to="2"><span class="spin"></span>Waiting for the model…</div>
+              <p class="tr-a" data-from="2" data-to="5" data-type-at="2" data-text="我们在三个独立株系中测了开花时间，突变体比野生型早开了大约五天。"></p>
+              <p class="tr-b" data-from="5" data-type-at="5" data-text="本研究在三个独立株系中测定了开花时间，突变体的开花时间较野生型提前约五天。"></p>
+            </div>
+          </div>
+          <div class="gb-style">
+            <span class="gb-wand">✨</span>
+            <span class="gb-style-ph" data-from="0" data-to="3">Say how the translation should read…</span>
+            <span class="gb-style-in" data-from="3" data-to="5" data-type-at="3" data-text="more formal, like a paper"></span>
+            <span class="gb-style-chip" data-from="5">Translated this way: more formal, like a paper ✕</span>
+          </div>
+          <div class="gb-foot">
+            <span class="gb-count"></span>
+            <span class="gb-btn gb-primary" data-press-at="6">Replace</span><span class="gb-btn">Copy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 3 · Dictionary look-up ============ -->
+  <div class="showcase" data-accent="amber">
+    <div class="showcase-copy">
+      <span class="showcase-tag">{t('w.free_badge')} · {t('w.dict.tag')}</span>
+      <h3>{t('w.dict.title')}</h3>
+      <p>{t('w.dict.desc')}</p>
+      <ul class="showcase-points">
+        <li>{t('w.dict.p1')}</li>
+        <li>{t('w.dict.p2')}</li>
+        <li>{t('w.dict.p3')}</li>
+      </ul>
+    </div>
+    <div class="showcase-art demo-art">
+      <div class="demo demo-dict" data-demo data-steps="1200,1500,2200,3200,2400" aria-hidden="true">
+        <div class="keys" data-from="0" data-to="1"><kbd class="key">⌥</kbd><span>+</span><kbd class="key key-wide">space</kbd></div>
+        <div class="lk-win" data-from="1">
+          <div class="lk-search">
+            <span class="lk-book">📖</span>
+            <span class="lk-q" data-type-at="1" data-text="robust"></span><span class="caret"></span>
+            <span class="lk-seg"><i class="on">Dictionary</i><i>Translation</i></span>
+          </div>
+          <div class="lk-body">
+            <div class="lk-head" data-from="2"><b>robust</b><span>/rəʊˈbʌst/</span><em>🔊</em></div>
+            <div class="lk-sys" data-from="2">
+              <small>📕 macOS Dictionary</small>
+              <p><b>1</b> strong and healthy; vigorous.</p>
+              <p><b>2</b> (of a system) able to withstand or overcome adverse conditions.</p>
+            </div>
+            <div class="lk-ai" data-from="3">
+              <small class="lk-ai-badge">✨ AI-generated</small>
+              <p class="lk-sense"><i>statistics</i> 稳健的；鲁棒的</p>
+              <p class="lk-ex">The result is <b>robust</b> to outliers.<span>这个结果对异常值是稳健的。</span></p>
+              <p class="lk-ex lk-ex2">A <b>robust</b> estimator was used for the noisy data.<span>对噪声较大的数据使用了稳健估计量。</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="writing-note">{t('w.note')}</p>
+</section>
+
+<script>
+  // Step engine for the simulated demos.
+  //   data-demo  data-steps="ms,ms,…"   one duration per step; loops for ever
+  //   data-from="n" [data-to="m"]        element is shown while n <= step < m
+  //   data-type-at="n" data-text="…"     text is typed out when step n starts
+  //   data-press-at="n"                  element gets a "pressed" look during step n
+  // A demo only runs while it is on screen, and not at all for people who ask
+  // for reduced motion (they see its final frame).
+  function initDemos() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // For checking a frame by hand or in a screenshot: ?demostep=4 holds every demo at step 4, and
+    // ?demotime=3.5 freezes the CSS-only loops 3.5 s into their cycle.
+    const params = new URLSearchParams(window.location.search);
+    const forced = params.has('demostep') ? parseInt(params.get('demostep') || '0', 10) : null;
+    if (params.has('demotime')) {
+      const style = document.createElement('style');
+      style.textContent = `.mini-stage *, .ob-write-line * { animation-delay: -${parseFloat(params.get('demotime') || '0')}s !important; animation-play-state: paused !important; }`;
+      document.head.appendChild(style);
+    }
+    document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
+      const steps = (demo.dataset.steps || '').split(',').map((s) => parseInt(s, 10)).filter((n) => n > 0);
+      if (!steps.length) return;
+      const shown = Array.from(demo.querySelectorAll<HTMLElement>('[data-from]'));
+      const typed = Array.from(demo.querySelectorAll<HTMLElement>('[data-type-at]'));
+      const pressed = Array.from(demo.querySelectorAll<HTMLElement>('[data-press-at]'));
+      let step = 0;
+      let timer: number | undefined;
+      let typing: number[] = [];
+      let running = false;
+
+      function render(n: number, instant = false) {
+        step = n;
+        demo.dataset.step = String(n);
+        shown.forEach((el) => {
+          const from = parseInt(el.dataset.from || '0', 10);
+          const to = el.dataset.to ? parseInt(el.dataset.to, 10) : Infinity;
+          el.classList.toggle('on', n >= from && n < to);
+        });
+        pressed.forEach((el) => el.classList.toggle('pressed', n === parseInt(el.dataset.pressAt || '-1', 10)));
+        typing.forEach((id) => window.clearInterval(id));
+        typing = [];
+        typed.forEach((el) => {
+          const at = parseInt(el.dataset.typeAt || '0', 10);
+          const text = el.dataset.text || '';
+          if (n < at) { el.textContent = ''; return; }
+          if (n > at || instant) { el.textContent = text; return; }
+          // type it within about 70% of the step, a character or two at a time
+          const chars = Array.from(text);
+          const tick = Math.max(18, Math.min(70, (steps[n] * 0.7) / chars.length));
+          let i = 0;
+          el.textContent = '';
+          const id = window.setInterval(() => {
+            i += 1;
+            el.textContent = chars.slice(0, i).join('');
+            if (i >= chars.length) window.clearInterval(id);
+          }, tick);
+          typing.push(id);
+        });
+      }
+
+      function next() {
+        timer = window.setTimeout(() => {
+          render((step + 1) % steps.length);
+          next();
+        }, steps[step]);
+      }
+      function start() { if (running || reduce) return; running = true; render(0); next(); }
+      function stop() { running = false; window.clearTimeout(timer); typing.forEach((id) => window.clearInterval(id)); }
+
+      if (forced != null) { render(Math.max(0, Math.min(forced, steps.length - 1)), true); return; }
+      if (reduce) { render(steps.length - 1, true); return; }
+      render(0);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? start() : stop()));
+        }, { threshold: 0.25 }).observe(demo);
+      } else {
+        start();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDemos);
+  } else {
+    initDemos();
+  }
+</script>
