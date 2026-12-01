@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 <Base
   lang="en"
   title="Privacy Policy — CapyBuddy"
-  description="CapyBuddy privacy policy. We do not collect, store, or transmit any personal data."
+  description="CapyBuddy privacy policy: no accounts, no tracking, your vault encrypted on your devices. What the optional feedback form and update checks send, edition by edition."
 >
   <Header lang="en" variant="sub" basePath="" />
 
@@ -15,33 +15,78 @@ import Footer from '../components/Footer.astro';
 
     <div class="section-head">
       <h1>Privacy Policy</h1>
-      <p>Last updated: May 11, 2026</p>
+      <p>Last updated: 1 December 2026</p>
     </div>
 
     <div class="legal-card">
-      <h2>Overview</h2>
-      <p>CapyBuddy does not collect, store, or transmit any personal data. The app operates entirely on your device. Screenshots, clipboard history, and other feature data stay local and are never uploaded.</p>
+      <h2>Who this covers</h2>
+      <p>This policy covers every edition of CapyBuddy made by ATLAI TECHNOLOGY LTD ("we"):</p>
+      <ul>
+        <li><strong>App Store editions</strong>: CapyBuddy for Mac from the Mac App Store, and CapyBuddy for iPhone with its Password AutoFill extension.</li>
+        <li><strong>Direct download edition</strong>: CapyBuddy for Mac downloaded from this website.</li>
+      </ul>
+      <p>Most of this policy applies to both. Where the direct download edition does something extra, it is listed in its own section below.</p>
 
-      <h2>Data We Do Not Collect</h2>
-      <p>CapyBuddy does not collect analytics, usage data, crash reports, device identifiers, or any other personal information. There are no accounts, no sign-ups, and no tracking of any kind.</p>
+      <h2>The short version</h2>
+      <ul>
+        <li>There are no CapyBuddy accounts and no sign-up.</li>
+        <li>CapyBuddy contains no advertising or tracking code. We don't collect usage data, crash reports or device identifiers.</li>
+        <li>What you make or store with CapyBuddy stays on your devices, or in your own iCloud account if you use iCloud sync.</li>
+        <li>CapyBuddy only sends anything to us when you choose to send a feedback report. The direct download edition also checks for updates once a day (details below).</li>
+      </ul>
 
-      <h2>In-App Purchases</h2>
-      <p>In-app purchases (tip jar) are processed entirely by Apple through StoreKit. We receive only a purchase confirmation — no payment details, billing address, or financial information. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a> for how they handle payments.</p>
+      <h2>Your password vault</h2>
+      <ul>
+        <li>The vault is a KeePass (KDBX) file, encrypted on your device with your master password. We never see your master password, your entries or your two-factor secrets, and we have no way to recover them.</li>
+        <li>By default the vault is kept in CapyBuddy's folder in your own iCloud Drive, so your Mac and iPhone can open the same file. iCloud storage and sync are provided by Apple under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. The file is already encrypted before it leaves your device. You can instead keep the vault on one device only, or (on a Mac) in a folder you choose.</li>
+        <li>Touch ID and Face ID are handled by the operating system. CapyBuddy only learns whether the check succeeded.</li>
+        <li>On iPhone, the AutoFill extension reads the vault on your phone to fill in a password or code you pick. To show suggestions above the keyboard, the app gives iOS the website names and usernames of your entries (never passwords or codes). Nothing is sent to us.</li>
+      </ul>
 
-      <h2>Third-Party Services</h2>
-      <p>CapyBuddy does not integrate with any third-party analytics, advertising, or data-collection services.</p>
+      <h2>Screenshots, recordings, clipboard and files</h2>
+      <ul>
+        <li>Screenshots, screen recordings, any microphone or system audio captured in a recording, clipboard history, and every file you open or convert with CapyBuddy's tools are processed on your Mac and saved only where you choose. They are never uploaded.</li>
+        <li>Text recognition in screenshots uses Apple's on-device Vision framework. Translation uses Apple's Translation framework, which may use Apple's services under Apple's Privacy Policy. CapyBuddy doesn't send that text anywhere else.</li>
+      </ul>
 
-      <h2>Translation Feature</h2>
-      <p>The screenshot translation feature uses Apple's built-in translation framework. Text processing happens on-device or through Apple's services, subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. CapyBuddy does not send translation data to any other third party.</p>
+      <h2>Purchases</h2>
+      <ul>
+        <li><strong>App Store editions</strong>: CapyBuddy Pro is an In-App Purchase handled entirely by Apple. We receive no payment details, name, address or Apple Account information. The app only asks the App Store whether your Apple Account owns CapyBuddy Pro.</li>
+        <li><strong>Direct download edition</strong>: CapyBuddy Pro is sold through our payment provider (merchant of record), <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy</a>, which collects the details needed to take payment under its own privacy policy. We receive your order record (including your email address) so we can deliver and support your license key. When you activate a key, the app sends the key and your Mac's name (as set in System Settings) to Lemon Squeezy's licensing service, so you can see and manage your activated devices.</li>
+      </ul>
 
-      <h2>Children's Privacy</h2>
-      <p>CapyBuddy does not collect any data from anyone, including children under the age of 13.</p>
+      <h2>Feedback and bug reports (optional)</h2>
+      <p>The Feedback page in Settings and the "Report a bug" buttons in tool windows send a report only when you click Submit or Send. A report contains:</p>
+      <ul>
+        <li>the type of report (bug, feature request or question), the title and description you write, and for bug reports the steps to reproduce if you fill them in;</li>
+        <li>an environment line, shown to you and editable before sending: macOS version, CapyBuddy version and build number, Mac model identifier (for example "Mac15,9") and processor type;</li>
+        <li>for reports sent from a tool window, the name of that tool.</li>
+      </ul>
+      <p>The report is sent over HTTPS to a small Cloudflare Worker run by us, which creates an issue in our <strong>public</strong> GitHub repository. Anyone can read that issue, and it stays there unless we remove it, so please don't include personal information. As with any web request, Cloudflare and GitHub process technical data such as your IP address under their own privacy policies.</p>
+      <p>The App Store editions don't ask for your email address. In the direct download edition the form has an optional contact email field; <strong>if you fill it in, your email address appears in the public issue</strong>. If you want a private reply, email us at <a href="mailto:dev@atlai.co.uk">dev@atlai.co.uk</a> instead.</p>
 
-      <h2>Changes to This Policy</h2>
-      <p>If we update this policy, the changes will be posted on this page with a revised "Last updated" date.</p>
+      <h2>Direct download edition only</h2>
+      <h3>Update checks</h3>
+      <p>The direct download edition uses Sparkle to check for updates once a day. The check is a request to our update server (capybuddy-updates.atlai.co.uk, run on Cloudflare) that carries the CapyBuddy version. About once a week it also carries basic system information: macOS version, Mac model identifier, processor type and core count, memory size and preferred language. We record those values, plus the country Cloudflare derives from the request, to count how many copies are in use and which systems to support. We don't store your IP address; it is only used, together with the date, to compute a one-way hash so that the same Mac isn't counted twice in one day. The check runs automatically; there is currently no setting to switch it off.</p>
+      <h3>Grammar &amp; Translate</h3>
+      <p>Grammar &amp; Translate (direct download edition only) sends the text you ask it to check or translate to the AI engine you choose in its settings:</p>
+      <ul>
+        <li>the built-in on-device model: text never leaves your Mac. The model file itself is downloaded once from Hugging Face when you set it up;</li>
+        <li>a model server you run yourself (for example LM Studio on your Mac or your local network): text goes only to that server;</li>
+        <li>a cloud AI provider you configure with your own API key (such as OpenAI, Anthropic, Google, OpenRouter, DeepSeek or SiliconFlow): text goes directly from your Mac to that provider under its own privacy policy. We never receive it.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>CapyBuddy is not directed at children and we don't knowingly collect personal data from anyone, including children.</p>
+
+      <h2>Your rights</h2>
+      <p>Because we hold almost no personal data, there is usually nothing to access or delete. If you sent a feedback report or bought the direct download edition and want us to remove an issue or your order details where the law allows, email <a href="mailto:dev@atlai.co.uk">dev@atlai.co.uk</a>.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date.</p>
 
       <h2>Contact</h2>
-      <p>If you have questions about this privacy policy, contact us at <a href="mailto:dev@atlai.co.uk">dev@atlai.co.uk</a>.</p>
+      <p>ATLAI TECHNOLOGY LTD, United Kingdom. Questions about this policy: <a href="mailto:dev@atlai.co.uk">dev@atlai.co.uk</a>.</p>
     </div>
   </main>
 
